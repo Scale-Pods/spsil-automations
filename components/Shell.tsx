@@ -16,6 +16,7 @@ import { canOpen, exceptionsFor, roleHome } from "@/lib/access";
 import { PeriodProvider } from "@/lib/period";
 import { StoreProvider, useStore } from "@/lib/store";
 import { PeriodBar } from "./PeriodBar";
+import { Assistant } from "./Assistant";
 import { AuditProvider } from "./audit/AuditContext";
 import { CrrProvider } from "./crr/CrrContext";
 import { LeadsProvider } from "./sales/LeadsContext";
@@ -94,6 +95,8 @@ export function PoweredBy({ compact }: { compact?: boolean }) {
 function SideNav({ onNavigate }: { onNavigate?: () => void }) {
   const path = usePathname();
   const { exceptions, role } = useStore();
+  const { signOut } = useAuth();
+  const router = useRouter();
   const shown = nav.map((g) => ({ ...g, items: g.items.filter((i) => canOpen(role, i.href)) })).filter((g) => g.items.length);
   const open = exceptionsFor(role, exceptions).length;
   return (
@@ -122,6 +125,9 @@ function SideNav({ onNavigate }: { onNavigate?: () => void }) {
           </div>
         ))}
       </nav>
+      <div className="border-t border-[var(--line)] p-3">
+        <button onClick={() => { signOut(); router.replace("/login"); }} className="flex w-full items-center gap-2.5 rounded-[4px] px-2 py-2 text-[13px] font-medium text-[var(--bad)] hover:bg-[var(--bad-tint)]"><LogOut size={16} strokeWidth={1.8} /> Sign out</button>
+      </div>
       <PoweredBy compact />
     </div>
   );
@@ -217,6 +223,7 @@ function Frame({ children }: { children: ReactNode }) {
           {usesPeriod(path) ? <PeriodBar /> : <div className="h-6" />}
           <div className="mx-auto max-w-[1240px]">{children}</div>
         </main>
+        <Assistant />
       </div>
     </div>
   );

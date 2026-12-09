@@ -50,7 +50,6 @@ export default function Landing() {
               <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-[var(--ink-2)]">A connected planning and performance system for Shreeyam Power &amp; Steel Industries, replacing manually maintained Excel sheets and individual coordination with one source of truth built on SAP data.</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <AuthCta size="lg" />
-                <a href="#preview" className="btn !h-11 !px-5 !text-[14.5px]">See the dashboard</a>
               </div>
               <dl className="mt-10 grid max-w-xl grid-cols-2 gap-x-8 gap-y-4 border-t border-[var(--line)] pt-6 text-[13px]">
                 <div><dt className="text-[var(--ink-3)]">Integrated steel manufacturer</dt><dd className="mt-0.5 font-semibold">Sponge iron · Billets · TMT bars · Binding wire</dd></div>

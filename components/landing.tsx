@@ -4,7 +4,6 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { useAuth } from "@/lib/auth";
 
 const links = [
   ["#problem", "Why this"],
@@ -16,9 +15,7 @@ const links = [
 ];
 
 export function AuthCta({ size = "md", className }: { size?: "md" | "lg"; className?: string }) {
-  const { user, ready } = useAuth();
   const cls = clsx("btn btn-primary", size === "lg" && "!h-11 !px-5 !text-[14.5px]", className);
-  if (ready && user) return <Link href="/dashboard" className={cls}>Open dashboard <ArrowRight size={size === "lg" ? 17 : 15} /></Link>;
   return <Link href="/login" className={cls}>Sign in <ArrowRight size={size === "lg" ? 17 : 15} /></Link>;
 }
 
