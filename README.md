@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SPSIL Operations Platform
 
-## Getting Started
+PPC Control Tower + HR Performance Management dashboard for **Shreeyam Power & Steel Industries Limited**, built from the ScalePods proposal *"PPC-Led Business Planning & Performance Management"*. Powered by ScalePods.
 
-First, run the development server:
+Next.js (App Router) · TypeScript · Tailwind v4 · Recharts. All data is **dummy sample data** (no SPSIL figures).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things are
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | Proposal section |
+|---|---|
+| `/` | Operational Control Tower (management dashboard, exception queue) |
+| `/ppc/planning` | Sales target → production planning, gap alerts |
+| `/ppc/materials` | Raw-material requirement & procurement intelligence (approval flow) |
+| `/ppc/capacity` | Capacity, furnace, boiler & power planning (scenario planner) |
+| `/ppc/weighbridge` | Weighbridge workflow & variance clearance |
+| `/hr`, `/hr/kra-kpi`, `/hr/mapping` | KRA/KPI, scorecards, management dashboard, responsibility mapping |
+| `/modules/audit-checker`, `/modules/crr` | Optional future modules |
+| `/platform/*` | Integrations & security, data readiness, roadmap & next steps |
+| `/proposal`, `/commercials` | Proposal overview, pricing, opex, support/AMC |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The top-bar **role switcher** demonstrates the proposal's human-approval rules (e.g. only authorised purchase staff approve procurement; AI never sets prices).
 
-## Learn More
+## Connecting Supabase later
 
-To learn more about Next.js, take a look at the following resources:
+* `lib/data.ts` – seed rows; each exported array maps 1:1 to a table (`products`, `materials`, `purchase_orders`, `weigh_records`, `employees`, `kpis`, `sap_txns`, `mapping_rules`, `audit_docs`, `crr_customers`, `connectors`, `data_checklist`).
+* `lib/calc.ts` – pure calculation layer (cascade, coverage/alerts, capacity, achievement). Keep it; feed it rows from Supabase.
+* `lib/store.tsx` – shared client state seeded from `lib/data.ts`. Replace seeds with fetched rows and make the setters (`decideAction`, `clearWeigh`, `setTarget`, …) write through.
+* Page-local `useState` (KPIs, mapping, CRR, checklist) follows the same pattern.
+* Conversion norms in `defaultNorms` are **placeholders**; SPSIL supplies validated norms in discovery.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Roles, scoping and period filter (demo)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sign in with any of these (password `Demo@1234`): management@, planner@, purchase@, finance@, sales@ (R. Sharma), sales2@ (A. Sen), hr@, prodhead@ — all `@spsil.demo`.
+Each role gets its own dashboard, navigation and data scope (sales sees own customers/leads/orders; department head sees own department; purchase sees purchase-side audits). Blocked routes redirect to `/dashboard`.
+The global period bar (yesterday … FY-to-date, custom) drives every KPI, chart and register. Data is generated deterministically in `lib/history.ts`; each generator maps to a future Supabase table. Auth and scoping are client-side demo only — real protection must come from Supabase Auth + RLS.
